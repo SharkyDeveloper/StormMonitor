@@ -1,12 +1,15 @@
 name: Build APK
-on: [push, workflow_dispatch]
+on:
+  push:
+    paths-ignore: ['status.json']
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Unzip source
-        run: unzip -o StormMonitor.zip -d src
+        run: unzip -o StormMonitor2.zip -d src
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -18,5 +21,5 @@ jobs:
         run: gradle -p src assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: StormMonitor-apk
+          name: StormMonitor2-apk
           path: src/app/build/outputs/apk/debug/app-debug.apk
